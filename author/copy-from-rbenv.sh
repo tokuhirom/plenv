@@ -46,5 +46,6 @@ then
        perl -i -pe 's/version="[0-9.]+"/version="$ENV{GIT_REVISION}"/' libexec/plenv---version
        perl -i -pe 's!print_summaries commands local global shell install uninstall rehash version versions which whence!print_summaries commands local global shell install uninstall rehash version versions which whence list-modules migrate-modules install-cpanm!; s!%-9s!%-17s!' libexec/plenv-help
 else
-    echo "rbenv not detected for this user, no changes were made."
+    echo "rbenv not detected for this user, no changes were made." >&2
+    exit 1
 fi
