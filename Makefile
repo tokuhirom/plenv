@@ -5,13 +5,6 @@ PATH := $(PWD)/bin:$(PATH)
 SHELL := /bin/bash
 export PLENV_ROOT PATH SHELL
 
-# Run the tests by default; copy-from-rbenv overwrites libexec/ and must be
-# run explicitly.
-.DEFAULT_GOAL := test
-
-copy-from-rbenv:
-	bash ./author/copy-from-rbenv.sh
-
 test: ext/test-simple-bash shims/perl _force
 	( eval "$$(plenv init -)"; eval prove -v test/ )
 
