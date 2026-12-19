@@ -5,12 +5,14 @@
 set -e
 [ -n "$PLENV_DEBUG" ] && set -x
 
-case "$1" in
---complete ) # Provide plenv completions
+# Provide plenv completions
+if [ "$1" = "--complete" ]; then
   echo --sh
   echo --no-sh
   exit
-  ;;
+fi
+
+case "$1" in
 --sh )
   sh=1
   ;;
