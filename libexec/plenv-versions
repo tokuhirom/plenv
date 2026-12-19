@@ -32,8 +32,19 @@ if [ -n "$include_system" ] && PLENV_VERSION=system plenv-which perl >/dev/null 
   print_version system
 fi
 
+# Sort versions numerically (e.g. 5.8.9 before 5.10.1), using the first
+# dotted number in each name as the key so that names such as
+# "perl-5.38.0" or "5.36.0-thread" are ordered sensibly as well.
+sort_versions() {
+  awk '{ key = $0; sub(/^[^0-9]*/, "", key); sub(/[^0-9.].*$/, "", key); print key "\t" $0 }' \
+    | LC_ALL=C sort -t. -k1,1n -k2,2n -k3,3n \
+    | cut -f2-
+}
+
 for path in "${PLENV_ROOT}/versions/"*; do
   if [ -d "$path" ]; then
-    print_version "${path##*/}"
+    printf '%s\n' "${path##*/}"
   fi
+done | sort_versions | while IFS= read -r version; do
+  print_version "$version"
 done
